@@ -25,7 +25,7 @@
         </svg>Download Resume</button> -->
     </div>
     <div class="flex justify-center md:justify-start fadein-right"><img alt="PAN MARINE 19 vessel" fetchpriority="high" width="300" height="300" decoding="async" data-nimg="1"
-        class="w-10/12 md:h-auto rounded-full border-4 border-amber-200 pict" src="/images/pan-marine-19.webp">
+        class="w-10/12 md:h-auto rounded-full border-4 border-amber-200 pict" src="/img/IMG_a1d616bd-2eba-4068-8f71-61f519f2e413.jpg">
     </div>
   </main>
 </template>
