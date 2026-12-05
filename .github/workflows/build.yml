@@ -41,22 +41,7 @@ jobs:
         run: |
           getent ahosts rinjani.cloudhosting.id
 
-      - name: FTPS deployment dry run (no files changed)
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          security: strict
-          local-dir: ./dist/
-          server-dir: ./
-          dry-run: true
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            cgi-bin/**
-            php.ini
-            .htaccess
+      - name: Inspect FTPS certificate chain (read-only)
+        shell: bash
+        run: |
+          echo | openssl s_client -starttls ftp -connect rinjani.cloudhosting.id:21 -servername rinjani.cloudhosting.id -showcerts 2>&1 | tail -n 45
