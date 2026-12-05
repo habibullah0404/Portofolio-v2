@@ -1,4 +1,4 @@
-name: Build Portofolio Vue
+name: Build and Deploy Portofolio Vue
 
 on:
   push:
@@ -35,3 +35,23 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+      - name: FTPS deployment dry run (no files changed)
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./dist/
+          server-dir: ./
+          dry-run: true
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            cgi-bin/**
+            php.ini
+            .htaccess
