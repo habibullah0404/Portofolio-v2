@@ -36,22 +36,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: FTPS deployment dry run (no files changed)
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          security: strict
-          local-dir: ./dist/
-          server-dir: ./
-          dry-run: true
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            cgi-bin/**
-            php.ini
-            .htaccess
+      - name: Diagnose FTP hostname DNS (no hosting changes)
+        shell: bash
+        run: |
+          for host in ftp.habibullah.my.id rinjani.cloudhosting.id; do
+            echo "===== DNS lookup: $host ====="
+            if getent ahosts "$host"; then
+              echo "DNS_OK=$host"
+            else
+              echo "DNS_FAILED=$host"
+            fi
+          done
